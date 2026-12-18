@@ -1,0 +1,90 @@
+{
+  app: {
+    // 公开仓库不包含签名配置（证书路径与口令属于本机私密信息）。
+    // 首次构建前用 `devecocli signature generate --force` 生成自己的签名并写回本文件；不要提交生成结果。
+    products: [
+      {
+        name: 'default',
+        targetSdkVersion: '26.0.0',
+        compatibleSdkVersion: '26.0.0',
+        runtimeOS: 'HarmonyOS',
+        buildOption: {
+          strictMode: {
+            caseSensitiveCheck: true,
+            useNormalizedOHMUrl: true,
+          },
+          arkOptions: {
+            buildProfileFields: {
+              ENABLE_PROBE: true,
+            },
+          },
+        },
+      },
+      {
+        name: 'release',
+        targetSdkVersion: '26.0.0',
+        compatibleSdkVersion: '26.0.0',
+        runtimeOS: 'HarmonyOS',
+        buildOption: {
+          strictMode: {
+            caseSensitiveCheck: true,
+            useNormalizedOHMUrl: true,
+          },
+          arkOptions: {
+            buildProfileFields: {
+              ENABLE_PROBE: false,
+            },
+          },
+        },
+      },
+    ],
+    buildModeSet: [
+      {
+        name: 'debug',
+      },
+      {
+        name: 'release',
+      },
+    ],
+  },
+  modules: [
+    {
+      name: 'entry',
+      srcPath: './entry',
+      targets: [
+        {
+          name: 'default',
+          applyToProducts: [
+            'default',
+            'release',
+          ],
+        },
+      ],
+    },
+    {
+      name: 'appcore',
+      srcPath: './appcore',
+      targets: [
+        {
+          name: 'default',
+          applyToProducts: [
+            'default',
+            'release',
+          ],
+        },
+      ],
+    },
+    {
+      name: 'probe',
+      srcPath: './probe',
+      targets: [
+        {
+          name: 'default',
+          applyToProducts: [
+            'default',
+          ],
+        },
+      ],
+    },
+  ],
+}

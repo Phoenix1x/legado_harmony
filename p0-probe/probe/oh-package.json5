@@ -1,0 +1,11 @@
+{
+  "name": "probe",
+  "version": "1.0.0",
+  "description": "P0 验证台（feature HAP，只挂在 debug product，release 包不包含）",
+  "main": "",
+  "author": "",
+  "license": "",
+  "dependencies": {
+    "appcore": "file:../appcore"
+  }
+}

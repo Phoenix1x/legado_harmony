@@ -1,0 +1,12 @@
+{
+  "src": [
+    "pages/Shelf",
+    "pages/Search",
+    "pages/BookDetail",
+    "pages/Toc",
+    "pages/Reader",
+    "pages/ChangeSource",
+    "pages/Sources",
+    "pages/Backup"
+  ]
+}

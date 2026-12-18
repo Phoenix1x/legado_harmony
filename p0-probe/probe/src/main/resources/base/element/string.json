@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "P0 verification probe (feature HAP)"
+    },
+    {
+      "name": "ProbeAbility_desc",
+      "value": "P0 probe console"
+    },
+    {
+      "name": "ProbeAbility_label",
+      "value": "P0 验证台"
+    },
+    {
+      "name": "reason_internet",
+      "value": "书源规则与同步 HTTP 验证需要访问网络"
+    },
+    {
+      "name": "reason_keep_running",
+      "value": "后台朗读验证需要保持运行"
+    }
+  ]
+}
