@@ -22,7 +22,7 @@
  * 注册了才知道：① 能重新申请；② 能明确告诉用户发生了什么；
  * ③ 能把原因码记进日志用于定位。
  *
- * P0 已验证的事实（p0-verification-log §2）：
+ * 已验证的约束：
  * - `startBackgroundRunning` 重复调用返回 9800005（已存在），要当成功处理
  * - `createAVSession` 重复调用返回 6600101（session 已存在），同理
  * - 两者都必须在 UIAbilityContext 上操作

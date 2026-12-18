@@ -543,8 +543,7 @@ struct Shelf {
 
   @Builder
   topTrailing() {
-    // 书源入口。没有它，装好书源只能进「调试」跑探针——
-    // 对外部用户等于没有入口（见 docs/legado-harmony-scope-locked.md §六·补）。
+    // 书源入口：用户从这里管理、导入书源；空态引导也指向「书源」。
     Text('书源')
       .fontSize(12)
       .fontColor(AppTheme.ACCENT)

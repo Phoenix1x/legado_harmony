@@ -8,7 +8,7 @@
  * 三个旧项已删：
  * - 解析与规则逻辑现在由 hypium 单测覆盖（单测进程只有一套 JSVM 入口，
  *   见 entry/src/ohosTest/ets/test/rule-*.test.ets）；
- * - 内存项是一次性 gate，结论记在 docs/p0-verification-log.md。
+ * - 内存项等一次性验证已随历史报告移除，不再作为常规探针。
  *
  * 判定逻辑刻意保守：
  * - 引擎起不来 → FAIL（Gate 1 直接判死）

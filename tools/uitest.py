@@ -60,7 +60,7 @@ python tools/uitest.py run p0-probe/test/cases/switch-chapter.json
 - **平台能力** → 探针
 
 测试数据一律用 `entry/src/main/ets/test/Fixture.ets` 造的夹具，
-**不拿用户的真实书**（AGENTS.md §5 记着两个因此踩过的坑）。
+**不拿用户的真实书**：旧探针曾因复用真实书源/真实进度而污染用户数据。
 """
 
 import argparse

@@ -4,7 +4,7 @@
  * 设计要点（全部来自实测结论，不是拍脑袋）：
  *
  * 1. **单例 + 独占一个 Worker**
- *    实测：两个 Worker 同时用 JSVM 会 SIGTRAP 崩溃（p0-verification-log §8L.6）。
+ *    实测：两个 Worker 同时用 JSVM 会 SIGTRAP 崩溃（AGENTS.md §1.1）。
  *    所以这里强制单例，多实例直接抛错。
  *
  * 2. **所有请求串行排队**

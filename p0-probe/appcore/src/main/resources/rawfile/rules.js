@@ -1,21 +1,16 @@
 /*
- * RuleEngine —— legado 书源规则语法的最小实现（L1 范围）
+ * RuleEngine —— legado 书源规则语法的兼容实现（依赖 MiniDom）。
  *
- * 只做 HTML + CSS 选择器这一级，依赖 MiniDom。
- * 刻意不做的：@json:（L2）、@js:（L3）、java.connect / cookie（L4）。
+ * 实际能力：
+ *   - HTML：CSS、@css:、legado 的 class./id./tag. 前缀、@ 链多级下钻、
+ *     索引 .N / .N:M:O / 负索引、取值算子、## 替换、|| 备选、&& 拼接、
+ *     {{}} 表达式、@get:、@@ 默认模式；
+ *   - JSON：$.a.b[0] JSONPath（resolveJson），附 @js: 脚本（resolveJson/runPlan('json')）；
+ *   - 宿主对象 java.get/put/ajax、source.*；java.connect/md5Encode 显式返回不支持；
+ *   - collectToc / collectContent 链式分页（含 nextContentUrl 失效时的「下一页」兜底）、
+ *     parseExploreUrl、buildUrl、normalizeHeader。
  *
- * 实现的语法（对齐 legado AnalyzeRule 的行为）：
- *   1. @css: 前缀          —— 显式声明规则类型，L1 里可省略
- *   2. 选择器@取值          —— @text / @html / @href / @src / @attr.xxx / @attr(xxx)
- *   3. 多段下钻             —— div.list@li@a@href（逐级 selectOne）
- *   4. ## 正则替换          —— 规则##正则##替换内容
- *   5. || 备选              —— 前一个结果为空就试下一个
- *   6. {{page}} 模板        —— 只替换调用方传入的变量，不做表达式求值
- *
- * 已知与 legado 的差异（P1 要补齐）：
- *   - 不支持 :nth-child 等伪类（MiniDom 未实现）
- *   - ## 里的正则用 JS RegExp，不支持 Java 特有的 \\Q...\\E
- *   - {{}} 只做简单字符串替换，不求值
+ * 运行时接入范围与已知缺口见 docs/rules-engine.md；改语义同步更新单测和该文档。
  */
 var RuleEngine = (function () {
   'use strict';

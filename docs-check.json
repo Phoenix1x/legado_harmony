@@ -1,0 +1,12 @@
+{
+  "targets": ["README.md", "AGENTS.md", "docs"],
+  "ignoreDirs": [".git", ".agents", ".dsh-trash", ".dsh-tmp", "build", "oh_modules", "node_modules"],
+  "budgets": {
+    "README.md": 140,
+    "AGENTS.md": 300,
+    "docs/architecture.md": 200,
+    "docs/rules-engine.md": 140,
+    "docs/tts-media-card.md": 150
+  },
+  "strictBudget": true
+}

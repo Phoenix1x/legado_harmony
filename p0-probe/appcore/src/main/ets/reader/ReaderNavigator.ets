@@ -165,8 +165,8 @@ export class ReaderNavigator {
    * - 落点 `k` 恰好等于当前 `pageIndex` → 写回同一个值，无害，放行。
    *
    * 于是**不需要猜回声报什么值**，也**不会误伤用户的真实滑动**。
-   * 实测（2026-10-22，见 `docs/verification-plan.md` V2.30）：手动滑动路径上
-   * 一次翻页只回调一次 `onChange` 且是终值，**没有中间态**。
+   * 实测：手动滑动路径上一次翻页只回调一次 `onChange` 且是终值，
+   * **没有中间态**。
    */
   onSwiperChange(i: number): void {
     const pages: string[] = this.h.pages();

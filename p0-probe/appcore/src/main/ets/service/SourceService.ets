@@ -20,8 +20,8 @@
  *   不猜「也许第一个 URL 就是」。
  * - 不导入非文本书源（`bookSourceType != 0`）：本项目没有音频/图片书阅读器，
  *   导进来只会在搜索时抛错。
- * - 暂不落 `header` / `loginUrl` / `bookSourceType` 等字段（见
- *   docs/legado-harmony-scope-locked.md §六·补）。导入时忽略，不影响搜索链路。
+ * - 只映射当前阅读链路使用的字段；`loginUrl` 等登录字段暂不落库，
+ *   兼容范围与缺口见 docs/rules-engine.md。
  */
 
 import { http } from '@kit.NetworkKit';
@@ -310,8 +310,8 @@ export class SourceService {
    * 书源 header：legado 里是字符串，但实际 JSON 里两种写法都有
    * （字符串 `"{\"Referer\":...}"` 或直接对象）。统一存成 JSON 文本。
    *
-   * 含 `@js:` / `<js>` 的动态 header 这里原样保留，但请求层不会执行它
-   * （ArkTS 侧没有 JS 求值），会在发送时按「无自定义头」降级。
+   * 含 `@js:` / `<js>` 的动态 header 这里原样保留，由 Worker 的规则引擎
+   * 归一化为 JSON 后再发送。
    */
   private static headerText(h: string | Object | undefined): string {
     if (h === undefined || h === null) {

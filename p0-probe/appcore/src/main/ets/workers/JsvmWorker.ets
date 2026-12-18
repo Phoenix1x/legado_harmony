@@ -3,7 +3,7 @@
  *
  * ⚠️ 硬约束：**整个进程只能有一个这样的 Worker**。
  *    C++ 侧的 VM 句柄是进程级全局变量，两个线程同时用会 SIGTRAP 崩溃
- *    （实测见 docs/p0-verification-log.md §8L.6）。
+ *    （约束与原因见 AGENTS.md §1.1）。
  *
  * 协议：收 EngineRequest，回 EngineResponse。
  *   init     → 注入 minidom.js / rules.js，回 'ready'

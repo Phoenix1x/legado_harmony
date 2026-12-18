@@ -20,8 +20,8 @@
  *
  * 公开版本不携带真实书源，原来的 12「真实书源业务闭环」已移除。
  *
- * 已删除的一次性 gate 探针（30 分钟长跑 / 引擎回收 / 内存分项 / 多 Worker 崩溃 /
- * 媒体卡片实验）结论都在 AGENTS.md §9 与 docs/p0-verification-log.md 里，不再重复跑。
+ * 一次性 gate 探针（30 分钟长跑 / 引擎回收 / 内存分项 / 多 Worker 崩溃 /
+ * 媒体卡片实验）已随历史报告移除，不再重复跑。
  */
 
 import { common } from '@kit.AbilityKit';

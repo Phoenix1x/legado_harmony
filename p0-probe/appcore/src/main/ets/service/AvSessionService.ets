@@ -6,7 +6,7 @@
  *   用户看不到在播什么，也没法暂停/切章，耳机线控也不响应。
  *   AVSession 就是补这一块。
  *
- * P0 已验证（p0-verification-log §2）：
+ * 已验证的约束：
  * - `createAVSession` 需要 UIAbilityContext
  * - 重复创建返回 6600101（session 已存在），要当成功处理
  */

@@ -24,7 +24,7 @@ export class BookSource {
   /**
    * 自定义请求头，JSON 文本（`{"Referer":"..."}`）。
    * 真实书源里约 1/3 带它；没有它站点会 403 或返回空页。
-   * 含 `@js:` / `<js>` 的动态 header 暂不执行（ArkTS 侧求值不了），按空处理。
+   * 动态 header（`@js:` / `<js>`）在 Worker 内归一化为 JSON 后使用。
    */
   header: string = '';
   enabled: boolean = true;

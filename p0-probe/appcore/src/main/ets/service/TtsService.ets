@@ -338,8 +338,8 @@ export class TtsService {
         this.speaking = true;
         ut.sampleRate = rsp.sampleRate > 0 ? rsp.sampleRate : UT_DEF_RATE;
         ut.sampleBit = rsp.sampleBit > 0 ? rsp.sampleBit : UT_DEF_BIT;
-        // audioChannel 实测返回 3，但 PCM 实为单声道（体积 32KB/s 对得上，
-        // 见 p0-verification-log §4.2）——只记录，不用于建渲染器
+        // audioChannel 实测返回 3，但 PCM 实为单声道（体积 32KB/s 对得上）
+        // ——只记录，不用于建渲染器
         ut.channels = rsp.audioChannel;
         ut.started = true;
         ut.activityAt = Date.now();
@@ -586,7 +586,7 @@ export class TtsService {
    * 返回错误描述（空串 = 成功）：格式不符重建，PAUSED/STOPPED 则 start() 拉起。
    *
    * ⚠️ 声道**固定单声道**：引擎 onStart 的 audioChannel 实测返回 3，但 PCM
-   * 实为单声道（32KB/s 实证，p0-verification-log §4.2），不能按报告值映射。
+   * 实为单声道（32KB/s 实证），不能按报告值映射。
    * rate/bit 按报告值映射，映射不了回退默认（16000/16）。
    */
   private async ensureRenderer(rate: number, bit: number): Promise<string> {

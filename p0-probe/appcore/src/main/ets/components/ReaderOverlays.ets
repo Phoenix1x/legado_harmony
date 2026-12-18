@@ -15,7 +15,7 @@
  * ## ⚠️ ArkUI 坑：@Builder 的参数是值传递
  *
  * 这三个浮层里的数字/文案都直接从 `this.xxx` 读，不靠参数传进来——
- * 参数变了不会重跑节点（AGENTS.md §5「备份页统计一直显示—」同一个坑）。
+ * 参数变了不会重跑节点（`@Builder` 值传递坑，见 AGENTS.md §5）。
  */
 
 import { ReaderTheme } from '../common/ReaderTheme';

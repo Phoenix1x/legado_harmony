@@ -111,9 +111,9 @@ export class FetchResult {
 /**
  * 合并请求头：统一 UA + 书源自定义 header。
  *
- * 书源的 header 是 JSON 文本（`{"Referer":"..."}`）。传进来是非法 JSON、
- * 或以 `@js:` / `<js>` 开头的动态 header，一律忽略（ArkTS 侧求值不了 JS），
- * 退回只有 UA 的基线行为——保证「有头更好，没头也不能崩」。
+ * 入参应是规则引擎归一化后的 JSON 文本（`{"Referer":"..."}`）；动态 header
+ * 已在 Worker 内求值。若仍是非法 JSON，忽略并退回只有 UA 的基线行为，
+ * 保证「有头更好，没头也不能崩」。
  */
 export function buildHeaders(extra: string): Object {
   const base: Record<string, string> = {

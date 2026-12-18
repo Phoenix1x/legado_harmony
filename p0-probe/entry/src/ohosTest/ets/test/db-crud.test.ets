@@ -7,8 +7,7 @@
  * 库名固定 `p0-test-crud.db`，跑完 `deleteRdbStore` 删除，全程不碰用户库 `legado.db`。
  *
  * 为什么文件里的 URL 用 `crudtest.invalid`：真实域名会被探针曾经的
- * `DELETE FROM book_source WHERE url=?` 误删用户真实书源；假域名不可能撞上真实站点
- * （AGENTS.md §5「跑完探针 34 书架变空」）。
+ * `DELETE FROM book_source WHERE url=?` 误删用户真实书源；假域名不可能撞上真实站点。
  */
 
 import { describe, it, expect, beforeAll, afterAll } from '@ohos/hypium';

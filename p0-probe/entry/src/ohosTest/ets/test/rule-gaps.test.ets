@@ -6,8 +6,7 @@
  *     中文老站大量用 GBK/GB2312，而 HttpResponse 没有 headers 拿不到 charset，
  *     解码器本身必须可靠。
  *   - P0 缺口：`{{}}` JS 求值、`&&` 顺序拼接、`@get:` 上下文变量、`@@` 默认模式。
- *     这三项来自 docs/rule-compatibility-matrix.md 的 P0 清单，都是 legado 源码里
- *     确认存在的语法，曾经是「真实书源解析不出来」的根因。
+ *     这些语法在 docs/rules-engine.md 中有现状说明，曾经是「真实书源解析不出来」的根因。
  *
  * 编码部分**不需要 JSVM**；P0 部分需要。为了不因 JSVM 环境问题连累编码用例，
  * 编码用例在前、且不依赖 ensureEngine。

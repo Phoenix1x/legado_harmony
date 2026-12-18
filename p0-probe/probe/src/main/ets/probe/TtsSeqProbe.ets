@@ -1,9 +1,8 @@
 /**
  * TTS 串行播放探针：分段连播（探针 6）/ 后台朗读 Gate 2（探针 9）。
  *
- * 从旧的 LongRunProbe.ets 精简而来：2026-12-11 删掉 30 分钟长跑、引擎回收、
- * 内存分项三个一次性 gate 探针（结论记在 AGENTS.md §9 与
- * docs/p0-verification-log.md），只保留这两个仍会回归的场景。
+ * 从旧的 LongRunProbe.ets 精简而来：删掉 30 分钟长跑、引擎回收、
+ * 内存分项三个一次性 gate 探针，只保留这两个仍会回归的场景。
  *
  * 与 ProbeRunner 的关系：
  * - ProbeRunner.dispatch() 是唯一调用方；

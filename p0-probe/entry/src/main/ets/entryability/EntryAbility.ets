@@ -129,7 +129,7 @@ export default class EntryAbility extends UIAbility {
    * 系统深浅色切换。
    *
    * 用户开了「跟随系统深色」时，这里把阅读主题切到深空/切回上次的浅色主题，
-   * 全 App 跟着变（visual-ux-plan 批次 3 / V1）。
+   * 全 App 跟着变。
    */
   onConfigurationUpdate(newConfig: Configuration): void {
     const mode: ConfigurationConstant.ColorMode | undefined = newConfig.colorMode;
