@@ -21,7 +21,7 @@
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PROJ="$ROOT/p0-probe"
+PROJ="$ROOT/legado-harmony"
 DEVICE=""
 CASE=""
 

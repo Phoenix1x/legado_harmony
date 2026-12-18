@@ -19,8 +19,8 @@
 ```bash
 python tools/uitest.py dump                       # 看当前界面有什么可点的
 python tools/uitest.py click --text "朗读本页"      # 按文字点击
-python tools/uitest.py shot --name chapter-02      # 截图到 p0-probe/test/shots/
-python tools/uitest.py run p0-probe/test/cases/switch-chapter.json
+python tools/uitest.py shot --name chapter-02      # 截图到 legado-harmony/test/shots/
+python tools/uitest.py run legado-harmony/test/cases/switch-chapter.json
 ```
 
 ## 用例格式
@@ -31,7 +31,7 @@ python tools/uitest.py run p0-probe/test/cases/switch-chapter.json
   "device": "127.0.0.1:5555",
   "steps": [
     {"do": "tap", "text": "调试"},
-    {"do": "wait", "text": "P0 验证台", "timeout": 10},
+    {"do": "wait", "text": "验证台", "timeout": 10},
     {"do": "type", "text": "38", "into_kind": "TextInput", "clear": true},
     {"do": "tap", "text": "跑"},
     {"do": "assert", "text": "夹具书已就绪"},
@@ -50,7 +50,7 @@ python tools/uitest.py run p0-probe/test/cases/switch-chapter.json
 | `assert` | 断言文字存在/不存在 | `text`、`not`、`re` |
 | `type` | 往输入框打字 | `text`、`into_kind`（如 TextInput）、`into_text`、`clear` |
 | `swipe` | 滑动 | `from`、`to`、`speed` |
-| `shot` | 截图 | `name`（存 `p0-probe/test/shots/`） |
+| `shot` | 截图 | `name`（存 `legado-harmony/test/shots/`） |
 | `sleep` | 等待 | `sec` |
 
 ## 与单元测试的分工
@@ -74,8 +74,8 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SHOTS = ROOT / 'p0-probe' / 'test' / 'shots'
-LOGS = ROOT / 'p0-probe' / 'test' / 'logs'
+SHOTS = ROOT / 'legado-harmony' / 'test' / 'shots'
+LOGS = ROOT / 'legado-harmony' / 'test' / 'logs'
 
 # 「类型 [x1,y1,x2,y2] "文字" 属性…」
 NODE_RE = re.compile(
@@ -304,7 +304,7 @@ def wait_for(device, text, timeout=10.0, absent=False, use_re=False):
 
 
 def take_shot(device, name):
-    """截图到 p0-probe/test/shots/。"""
+    """截图到 legado-harmony/test/shots/。"""
     SHOTS.mkdir(parents=True, exist_ok=True)
     path = SHOTS / (name + '.png')
     dcli(['ui', 'screenshot', '--device', device, '--path', str(path)])
@@ -495,7 +495,7 @@ def main():
     dev(p)
     p.set_defaults(func=cmd_click)
 
-    p = sub.add_parser('shot', help='截图到 p0-probe/test/shots/')
+    p = sub.add_parser('shot', help='截图到 legado-harmony/test/shots/')
     p.add_argument('--name', required=True)
     dev(p)
     p.set_defaults(func=cmd_shot)

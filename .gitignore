@@ -11,20 +11,20 @@ Desktop.ini
 # ── 单测用副本（由 tools/run-tests.sh 编译前从 main 同步，不入库）──
 # 为什么要有：单测必须跑当前源码的 rules.js / minidom.js，
 # 不能读设备上已装 App 的 rawfile（那份不随源码变，反向验证会假绿）。
-p0-probe/entry/src/ohosTest/resources/rawfile/
+legado-harmony/entry/src/ohosTest/resources/rawfile/
 
 # ── 本机路径与临时产物 ─────────────────────────────────
 *.local
 *.log.bak
-p0-probe/p0-report.txt
+legado-harmony/p0-report.txt
 __pycache__/
 
 # 注：构建产物（build/、.hvigor/、.cxx/、oh_modules/、.cache/）
-#     由 p0-probe/.gitignore 覆盖，此处不重复。
-# 例外：在仓库根误跑 hvigorw 会在**根目录**生成 .hvigor/（p0-probe 的规则盖不到），
+#     由 legado-harmony/.gitignore 覆盖，此处不重复。
+# 例外：在仓库根误跑 hvigorw 会在**根目录**生成 .hvigor/（legado-harmony 的规则盖不到），
 #     这里补一条，免得它冒出来变成未跟踪文件。
 /.hvigor/
-# 注意：p0-probe/test/logs/crash-multiworker.log 是「双 Worker 崩溃」的证据文件，
+# 注意：legado-harmony/test/logs/crash-multiworker.log 是「双 Worker 崩溃」的证据文件，
 #     属于硬约束 §1.1 的佐证，**故意不忽略**。
 
 # ── 本机会话 / 工具目录（不进公开仓库）──

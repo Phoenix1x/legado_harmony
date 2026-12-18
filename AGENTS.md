@@ -8,7 +8,7 @@
 
 | 项 | 值 |
 |---|---|
-| 工程目录 | `p0-probe/`（bundleName `com.legado.probe`） |
+| 工程目录 | `legado-harmony/`（bundleName `com.legado.probe`） |
 | 目标 | HarmonyOS 7 / API 26；ArkTS + C++ JSVM + 纯 JS 规则引擎 |
 | 模块 | `appcore`（HAR，业务核心）/ `entry`（HAP，主 App）/ `probe`（feature HAP，仅 debug 验证台） |
 | 主 App 页面 | 书架、搜索、书籍详情、目录、阅读、换源、书源、备份（共 8 个，位于 `entry/src/main/ets/pages/`） |
@@ -58,7 +58,7 @@ key 只含 `id` 时数据变化后 ArkUI 可能复用旧节点不重算。书架
 ### 2.1 构建、签名与部署
 
 ```powershell
-cd p0-probe
+cd legado-harmony
 devecocli auth login
 devecocli signature generate --force
 devecocli build                        # debug product：entry + probe
@@ -70,7 +70,7 @@ devecocli run --module entry probe     # 装机并启动；探针台是独立 HA
 **release 构建**（不构建 probe，也不打进包）：
 
 ```powershell
-cd p0-probe
+cd legado-harmony
 devecocli build --product release --build-mode release
 # 产物在 build/outputs/release/，只含 entry + appcore
 ```
@@ -138,7 +138,7 @@ pwsh -File tools/check-device.ps1
 ## 3. 代码地图
 
 ```text
-p0-probe/
+legado-harmony/
 ├── build-profile.json5             产品 default / release 与模块 entry / appcore / probe
 ├── AppScope/                       应用级配置
 ├── appcore/                        HAR：业务核心（entry、probe、单测共用）
@@ -244,7 +244,7 @@ PASS 只给正向证据（回调到达、字节数 >0、时间戳连续）；FAI
 8. **不要把真实书源、抓取样本、账号 Cookie、签名文件、口令或本机绝对路径写进代码、测试、文档、截图或提交。** 示例只用 `.invalid` 域名与合成夹具。
 9. **不要凭记忆写 HarmonyOS API**：先查 SDK `.d.ts`；语义/参数/错误码查 `devecocli docs search` / `docs read`；查不到就标「待验证」，不要编。
 10. **不要把「安装成功 + 快速集通过」表述成「真机听书已验证」**；锁屏/通知卡片、线控、人耳出声、焦点和长时稳定性仍待真机验收。
-11. **不要在截图/日志里带用户数据或密钥**；调试临时截图不入库，`p0-probe/test/` 只保留脱敏证据。
+11. **不要在截图/日志里带用户数据或密钥**；调试临时截图不入库，`legado-harmony/test/` 只保留脱敏证据。
 12. **不要提交构建产物或依赖目录**（`build/`、`.hvigor/`、`.cxx/`、`oh_modules/` 等已在 `.gitignore`）。
 
 ## 7. 编辑约定与文档维护

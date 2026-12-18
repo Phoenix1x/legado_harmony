@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_test_desc",
+      "value": "单元测试模块"
+    },
+    {
+      "name": "TestAbility_desc",
+      "value": "单元测试宿主"
+    },
+    {
+      "name": "TestAbility_label",
+      "value": "legado-harmony 单测"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "legado-harmony 主应用"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "legado-harmony 主入口"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Legado Harmony"
+    },
+    {
+      "name": "reason_internet",
+      "value": "书源规则与同步 HTTP 验证需要访问网络"
+    },
+    {
+      "name": "reason_keep_running",
+      "value": "后台朗读验证需要保持运行"
+    }
+  ]
+}

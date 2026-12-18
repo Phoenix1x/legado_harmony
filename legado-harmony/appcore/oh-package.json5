@@ -1,0 +1,9 @@
+{
+  "name": "appcore",
+  "version": "1.0.0",
+  "description": "legado-harmony 业务核心：引擎/数据/服务/阅读逻辑/通用 UI（HAR，供 entry 与 probe 共用）",
+  "main": "Index.ets",
+  "author": "",
+  "license": "",
+  "dependencies": {}
+}

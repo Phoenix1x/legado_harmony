@@ -1,4 +1,4 @@
-# legado_harmony
+# legado-harmony
 
 把 [legado](https://github.com/LegadoTeam/legado)（Android 开源阅读器）的书源阅读体验移植到 **HarmonyOS 7 / API 26** 的个人开发项目，非商用。
 
@@ -43,7 +43,7 @@
 ### 构建与运行
 
 ```powershell
-cd p0-probe
+cd legado-harmony
 devecocli auth login
 devecocli signature generate --force
 devecocli build                        # debug product：entry + probe
@@ -55,7 +55,7 @@ devecocli run --module entry probe     # 装机并启动；探针台在独立的
 **release 包不含探针台：**
 
 ```powershell
-cd p0-probe
+cd legado-harmony
 devecocli build --product release --build-mode release
 # 产物目录：build/outputs/release/，只包含 entry + appcore
 ```
@@ -102,7 +102,7 @@ legado_harmony/
 │   ├── architecture.md         # 当前架构与关键流程
 │   ├── rules-engine.md         # 书源规则兼容性、分页语义与缺口
 │   └── tts-media-card.md       # TTS 自渲染、朗读会话与媒体卡片
-├── p0-probe/                   # HarmonyOS 工程（bundleName: com.legado.probe）
+├── legado-harmony/             # HarmonyOS 工程（bundleName: com.legado.probe）
 │   ├── appcore/                # HAR：引擎、数据、服务、阅读逻辑、通用组件
 │   ├── entry/                  # HAP：主 App 的 8 个页面、Ability 与 ohosTest 单测
 │   ├── probe/                  # feature HAP：仅 debug 的验证台（15 个探针）
